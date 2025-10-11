@@ -17,12 +17,12 @@ const Home = ()=> {
             setLoading(true)
             const res = await registroDeUsuario({usuario:data})
             setEstadoRegistro('success')
-            setMsgRegistro("Registro exitoso");
+            setMsgRegistro("Registro exitoso, Pronto recibiras un correo electronico donde encontraras un link para poder acceder. (Puedes cerrar la ventana)");
             reset()
-            setTimeout(()=>{setLoading(false)},2000)
+            setTimeout(()=>{setLoading(false)},7000)
         }catch(error){
             setEstadoRegistro("error");
-            setMsgRegistro('No se ha podido registrar')
+            setMsgRegistro(error.message)
             setTimeout(()=>{setLoading(false)},2000)
         }
     }
@@ -31,7 +31,7 @@ const Home = ()=> {
             <article className='flex flex-col justify-center gap-5 items-center p-5'>
                 <h1 className="text-2xl md:text-3xl text-center font-bold text-[#008080]">Bienvenido a SofftTech</h1>
                 <img className="w-20 md:w-40" src="./piusaludando.png" alt="" />
-                <p className='text-center md:text-2xl'>Podras registrarte para acceder a nuestra <i className="font-bold text-[#008080]">prueba gratuita de CRM durante 15 dias</i></p>
+                <p className='text-center md:text-2xl'>Podras registrarte para acceder a nuestra <i className="font-bold text-[#008080]">prueba gratuita de CRM durante 15 días</i></p>
                 <form onSubmit={handleSubmit(enviar)} className="lg:w-200  flex shadow-lg rounded w-full p-5 flex-col gap-5 justify-center items-center">
                     <Input 
                         placeHolder="Nombre"  

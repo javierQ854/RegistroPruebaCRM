@@ -12,13 +12,12 @@ export const registroDeUsuario = async ({usuario})=>{
         })
         if(!res.ok)
         {
-            console.log("Error en el servidor")
+            throw new Error(res.message || 'El Correo ya se encuentra registrado')
         }
         
         const result = await res.json()
         return result
     }catch(error){
-        console.log('Error:',error)
         throw error
     }
         
